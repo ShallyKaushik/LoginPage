@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="She Can Foundation – Admin Dashboard" />
+  <title>Admin Dashboard · She Can Foundation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/feather-icons@4.29.0/dist/feather.min.js" defer></script>
+</head>
+<body class="dashboard-page">
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="dash-navbar" role="navigation" aria-label="Admin navigation">
+    <div class="dash-brand">
+      <div class="dash-brand-icon" aria-hidden="true">🌸</div>
+      <span class="dash-brand-name">She Can Foundation</span>
+      <span class="dash-brand-badge">Admin</span>
+    </div>
+    <div class="dash-nav-right">
+      <span class="dash-admin-label" id="adminEmailDisplay"></span>
+      <button class="btn-logout" id="logoutBtn" type="button">
+        <i data-feather="log-out" aria-hidden="true"></i>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======= MAIN ======= -->
+  <main class="dash-main">
+
+    <!-- Page heading -->
+    <div class="dash-heading">
+      <h1>Submissions Dashboard</h1>
+      <p>View and manage all form submissions received from the website.</p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row" role="region" aria-label="Summary statistics">
+
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">📋</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-label">Total Submissions</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">📅</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statToday">—</div>
+          <div class="stat-label">Today</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">🔍</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statFiltered">—</div>
+          <div class="stat-label">Shown</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Table panel -->
+    <div class="table-panel">
+
+      <!-- Panel header with search -->
+      <div class="table-panel-header">
+        <div>
+          <div class="table-panel-title">All Submissions</div>
+          <div class="table-panel-subtitle">Click a row's delete button to remove it</div>
+        </div>
+        <div class="search-wrap">
+          <i class="search-icon" data-feather="search" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by name, email or message…"
+            aria-label="Search submissions"
+          />
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper" role="region" aria-label="Submissions table" tabindex="0">
+        <table class="submissions-table" id="submissionsTable" aria-live="polite">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Full Name</th>
+              <th scope="col">Email Address</th>
+              <th scope="col">Message</th>
+              <th scope="col">Date &amp; Time</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Loading state -->
+            <tr id="loadingRow">
+              <td colspan="6">
+                <div class="table-loading">
+                  <div class="table-spinner" aria-hidden="true"></div>
+                  <p style="color:var(--clr-dash-muted);font-size:.875rem;">Loading submissions…</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div><!-- /.table-wrapper -->
+
+    </div><!-- /.table-panel -->
+
+  </main>
+
+  <!-- ======= DELETE CONFIRM MODAL ======= -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">🗑️</div>
+      <h2 class="modal-title" id="modalTitle">Delete Submission?</h2>
+      <p class="modal-text">This action cannot be undone. The submission will be permanently removed.</p>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="modalCancel" type="button">Cancel</button>
+        <button class="btn-modal-confirm" id="modalConfirm" type="button">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TOAST CONTAINER ======= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

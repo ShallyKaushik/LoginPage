@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="She Can Foundation – Admin Login Portal" />
+  <title>Admin Login · She Can Foundation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/feather-icons@4.29.0/dist/feather.min.js" defer></script>
+</head>
+<body class="login-page">
+
+  <div class="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo-icon" aria-hidden="true">🌸</div>
+      <h1 class="login-title">She Can Foundation</h1>
+      <p class="login-subtitle">Admin Portal · Secure Access</p>
+    </div>
+
+    <!-- Error message -->
+    <div class="login-error" id="loginError" role="alert"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm" novalidate>
+
+      <!-- Email -->
+      <div class="login-group">
+        <label class="login-label" for="adminEmail">Email Address</label>
+        <div class="login-input-wrap">
+          <input
+            type="email"
+            id="adminEmail"
+            name="email"
+            class="login-control"
+            placeholder="admin@shecanfoundation.org"
+            autocomplete="username"
+            required
+            aria-required="true"
+          />
+          <i class="login-icon" data-feather="mail" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="login-group">
+        <label class="login-label" for="adminPassword">Password</label>
+        <div class="login-input-wrap">
+          <input
+            type="password"
+            id="adminPassword"
+            name="password"
+            class="login-control"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+            aria-required="true"
+          />
+          <i class="login-icon" data-feather="lock" aria-hidden="true"></i>
+          <button
+            type="button"
+            class="password-toggle"
+            id="passwordToggle"
+            aria-label="Toggle password visibility"
+          >
+            <i data-feather="eye" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" id="loginBtn" class="btn-login">
+        <span class="btn-text">Sign In to Dashboard</span>
+        <span class="btn-spinner" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          Signing in…
+        </span>
+      </button>
+
+    </form>
+
+    <p class="login-back">
+      ← Back to <a href="index.html">She Can Foundation</a>
+    </p>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

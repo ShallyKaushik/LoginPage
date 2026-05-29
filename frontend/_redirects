@@ -1,0 +1,9 @@
+# Netlify Redirects
+# Ensures all routes resolve correctly on Netlify CDN
+
+# Redirect all page routes (no SPA needed, but handle trailing slashes)
+/admin    /admin.html   200
+/login    /login.html   200
+
+# Prevent direct access to admin without .html extension working
+/*        /:splat       200
