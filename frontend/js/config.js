@@ -11,7 +11,7 @@ const IS_PRODUCTION = window.location.hostname !== 'localhost' &&
                       window.location.hostname !== '127.0.0.1';
 
 const API_BASE = IS_PRODUCTION
-  ? 'https://YOUR-RENDER-APP-NAME.onrender.com/api'   // ← Replace this after Render deploy
+  ? 'https://shecanfoundation-kmhv.onrender.com/api'
   : 'http://localhost:5000/api';
 
 window.SCF_CONFIG = { API_BASE };
